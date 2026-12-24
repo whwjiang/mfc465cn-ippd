@@ -1,0 +1,8 @@
+drivers/
+re/
+scripts/
+target/
+dist/
+*.prn
+*.bin
+.devcontainer/

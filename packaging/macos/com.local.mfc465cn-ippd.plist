@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.mfc465cn-ippd</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/mfc465cn-ippd</string>
+        <string>serve</string>
+        <string>--listen</string>
+        <string>127.0.0.1:8631</string>
+        <string>--printer</string>
+        <string>REPLACE_WITH_PRINTER_IP</string>
+        <string>--name</string>
+        <string>Brother MFC-465CN</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/mfc465cn-ippd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/mfc465cn-ippd.log</string>
+</dict>
+</plist>
