@@ -33,22 +33,21 @@ GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" \
 ```
 
 ### 2. Install Binary & LaunchAgent on your Mac
-Copy `dist/mfc465cn-ippd` and `packaging/macos/com.local.mfc465cn-ippd.plist` to your Mac, then run:
+From the repository root on your Mac (or after copying `dist/mfc465cn-ippd` and `packaging/macos/com.local.mfc465cn-ippd.plist` while keeping those relative paths), run the following commands to install the binary, configure the LaunchAgent, and start the background service (starts automatically on login, ~5–15 MB idle RAM):
 
 ```bash
-# Install the standalone arm64 binary
 sudo mkdir -p /usr/local/bin
-sudo cp mfc465cn-ippd /usr/local/bin/mfc465cn-ippd
+sudo cp ./dist/mfc465cn-ippd /usr/local/bin/mfc465cn-ippd
 sudo chmod 755 /usr/local/bin/mfc465cn-ippd
 
-# Install the LaunchAgent (replace 192.168.1.50 with your MFC-465CN's LAN IP)
 mkdir -p ~/Library/LaunchAgents
-sed 's/REPLACE_WITH_PRINTER_IP/192.168.1.50/' com.local.mfc465cn-ippd.plist \
+sed 's/REPLACE_WITH_PRINTER_IP/192.168.1.30/' ./packaging/macos/com.local.mfc465cn-ippd.plist \
   > ~/Library/LaunchAgents/com.local.mfc465cn-ippd.plist
 
-# Start the background service (starts automatically on login, ~5-15 MB idle RAM)
 launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.mfc465cn-ippd.plist
 ```
+
+> **Note on `REPLACE_WITH_PRINTER_IP`:** `REPLACE_WITH_PRINTER_IP` is the literal placeholder token inside the template `packaging/macos/com.local.mfc465cn-ippd.plist` (passed to the `--printer` flag). Leave `REPLACE_WITH_PRINTER_IP` unchanged in the `sed` command above, and only replace the IP address (`192.168.1.30`) with your MFC-465CN's LAN IP address (or `host:port`).
 
 *(To use LPD port 515 instead of raw TCP 9100, add `<string>--protocol</string><string>lpd</string>` to `ProgramArguments`.)*
 
